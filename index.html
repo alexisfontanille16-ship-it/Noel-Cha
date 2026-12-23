@@ -1,529 +1,310 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pour Charlotte — Surprise de Noël</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg-dark: #0e1d18;
-      --bg-card: #162b24;
-      --bordeaux: #6d1f28;
-      --gold: #d4af37;
-      --gold-light: #f3e5ab;
-      --cream: #faf6f0;
-      --text-muted: #c9d1cd;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      min-height: 100vh;
-      font-family: 'Montserrat', sans-serif;
-      background: radial-gradient(circle at top, #1b382f 0%, var(--bg-dark) 70%);
-      color: var(--cream);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      overflow-x: hidden;
-      position: relative;
-    }
-
-    /* Neige animée */
-    #snow {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .container {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      max-width: 480px;
-      background: rgba(22, 43, 36, 0.92);
-      border: 1px solid rgba(212, 175, 55, 0.4);
-      border-radius: 20px;
-      padding: 32px 26px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
-      backdrop-filter: blur(6px);
-      text-align: center;
-    }
-
-    h1, h2 {
-      font-family: 'Cormorant Garamond', serif;
-      color: var(--gold-light);
-      font-weight: 700;
-      letter-spacing: 0.5px;
-    }
-
-    h1 { font-size: 2.2rem; margin-bottom: 10px; }
-    h2 { font-size: 1.7rem; margin-bottom: 14px; }
-
-    p {
-      font-size: 0.95rem;
-      line-height: 1.6;
-      color: var(--text-muted);
-      margin-bottom: 20px;
-    }
-
-    .badge {
-      display: inline-block;
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 2px;
-      color: var(--gold);
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      padding: 5px 12px;
-      border-radius: 999px;
-      margin-bottom: 16px;
-    }
-
-    .btn {
-      display: inline-block;
-      width: 100%;
-      background: linear-gradient(135deg, var(--gold) 0%, #b88a1e 100%);
-      color: #141414;
-      font-weight: 600;
-      font-size: 0.95rem;
-      border: none;
-      border-radius: 12px;
-      padding: 14px 20px;
-      cursor: pointer;
-      transition: transform 0.15s ease, box-shadow 0.2s ease;
-    }
-
-    .btn:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
-    }
-
-    .screen { display: none; animation: fadeIn 0.45s ease; }
-    .screen.active { display: block; }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-8px); }
-      75% { transform: translateX(8px); }
-    }
-    .shake { animation: shake 0.35s ease; }
-
-    /* Quiz */
-    .progress {
-      font-size: 0.8rem;
-      color: var(--gold);
-      margin-bottom: 8px;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-
-    .options {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 16px;
-    }
-
-    .option-btn {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(212, 175, 55, 0.3);
-      color: var(--cream);
-      padding: 13px 16px;
-      border-radius: 12px;
-      font-size: 0.92rem;
-      font-family: inherit;
-      cursor: pointer;
-      transition: background 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
-      text-align: left;
-    }
-
-    .option-btn:hover {
-      background: rgba(212, 175, 55, 0.15);
-      border-color: var(--gold);
-      transform: translateY(-1px);
-    }
-
-    .option-btn.wrong {
-      background: rgba(109, 31, 40, 0.65);
-      border-color: #d9534f;
-    }
-
-    .option-btn.correct {
-      background: rgba(46, 125, 85, 0.55);
-      border-color: #6bd69b;
-    }
-
-    .feedback {
-      min-height: 22px;
-      font-size: 0.85rem;
-      margin-top: 12px;
-      color: var(--gold-light);
-    }
-
-    /* Carte à gratter */
-    .scratch-wrapper {
-      position: relative;
-      width: 100%;
-      height: 190px;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 2px solid var(--gold);
-      margin: 18px 0 12px;
-      background: linear-gradient(135deg, var(--bordeaux) 0%, #441218 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      user-select: none;
-    }
-
-    .scratch-secret {
-      text-align: center;
-    }
-    .scratch-secret .dest-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.75rem;
-      color: var(--gold-light);
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-    .scratch-secret .dest-sub {
-      font-size: 0.88rem;
-      color: var(--cream);
-    }
-
-    #scratchCanvas {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      cursor: grab;
-      touch-action: none;
-    }
-
-    /* Billet final */
-    .ticket {
-      background: var(--cream);
-      color: #1c1c1c;
-      border-radius: 16px;
-      padding: 22px 18px;
-      margin-top: 16px;
-      border: 2px dashed var(--gold);
-      text-align: left;
-      position: relative;
-    }
-
-    .ticket-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #ddd4c4;
-      padding-bottom: 10px;
-      margin-bottom: 12px;
-      font-size: 0.72rem;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: var(--bordeaux);
-      font-weight: 600;
-    }
-
-    .ticket-dest {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.9rem;
-      font-weight: 700;
-      color: var(--bg-dark);
-      margin-bottom: 6px;
-    }
-
-    .ticket-meta {
-      font-size: 0.88rem;
-      color: #4a4a4a;
-      line-height: 1.5;
-      margin-bottom: 12px;
-    }
-
-    .ticket-note {
-      font-size: 0.85rem;
-      font-style: italic;
-      color: var(--bordeaux);
-      background: #f5eee2;
-      padding: 10px 12px;
-      border-radius: 10px;
-    }
-
-    .envelope-icon {
-      font-size: 3.4rem;
-      margin-bottom: 10px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Joyeux Noël Charlotte</title>
+<style>
+:root{--sapin:#0d2b22;--nuit:#071a14;--bordeaux:#6e1423;--or:#c9a45c;--or-clair:#efd9a0;--neige:#f7f2e8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:24px 16px;overflow-x:hidden;
+ background:radial-gradient(ellipse at 50% 0,#1a4636,var(--sapin) 45%,var(--nuit));color:var(--neige);
+ font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;line-height:1.5;text-align:center}
+#neige{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;width:100%;max-width:440px}
+section{display:none;animation:entree .6s ease}
+section.active{display:block}
+@keyframes entree{from{opacity:0;transform:translateY(12px)}}
+h1,h2{font-weight:400;line-height:1.2;color:var(--or-clair);text-wrap:balance}
+h1{font-size:clamp(2rem,9vw,2.7rem);margin-bottom:8px}
+h2{font-size:1.45rem;margin-bottom:16px}
+p{margin-bottom:12px}
+button{font:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid var(--neige);outline-offset:3px}
+.btn{margin-top:20px;padding:14px 28px;border:0;border-radius:40px;color:#2b1c05;font-weight:700;
+ background:linear-gradient(110deg,#a98236,#f3dfa6 45%,#b8914a);box-shadow:0 8px 24px #0007;transition:transform .2s}
+.btn:active{transform:scale(.97)}
+.enveloppe{position:relative;height:210px;margin:28px 0 8px;background:var(--bordeaux);border:1px solid var(--or);border-radius:8px;box-shadow:0 20px 40px #0008;overflow:hidden}
+.rabat{position:absolute;inset:0 0 auto;height:62%;background:#841c2e;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s}
+.sceau{position:absolute;left:50%;top:62%;width:74px;height:74px;margin:-37px;border-radius:50%;display:grid;place-items:center;font-size:2.2rem;font-style:italic;color:#4a3308;
+ background:radial-gradient(circle at 35% 30%,#f6e3ac,#b38d42);box-shadow:0 4px 10px #0008;transition:opacity .4s}
+.destinataire{position:absolute;bottom:14px;width:100%;font-style:italic;font-size:1.2rem;color:var(--or-clair)}
+.ouverte .rabat{transform:rotateX(180deg)}
+.ouverte .sceau{opacity:0}
+.progres{color:var(--or);font-style:italic}
+.choix{display:block;width:100%;margin-top:12px;padding:15px 18px;text-align:left;color:var(--neige);background:#ffffff0d;border:1px solid #c9a45c80;border-radius:12px;transition:background .2s,border-color .2s}
+@media(hover:hover){.choix:hover{background:#ffffff1c;border-color:var(--or-clair)}}
+.choix.bon{background:#2f7a52;border-color:#9fe0b8}
+.choix.faux{background:var(--bordeaux);border-color:#e58a98}
+.secoue{animation:secousse .45s}
+@keyframes secousse{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+#retour{min-height:3em;margin-top:14px;font-style:italic}
+.carte{position:relative;height:230px;margin-top:8px;border-radius:16px;border:2px solid var(--or);background:var(--neige);color:var(--bordeaux);overflow:hidden;box-shadow:0 16px 36px #0008;user-select:none;-webkit-user-select:none}
+.secret{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px}
+.secret span{font-size:3rem}
+.secret strong{font-size:1.35rem;line-height:1.25}
+#grattage{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;transition:opacity .6s}
+#grattage.fini{opacity:0;pointer-events:none}
+.billet{background:var(--neige);color:#2c1a14;border-radius:16px;box-shadow:0 18px 40px #0009;overflow:hidden}
+.billet header{background:var(--bordeaux);color:var(--or-clair);padding:18px;font-size:1.3rem}
+.corps{padding:22px 20px}
+.corps .destination{font-size:1.5rem;line-height:1.25;color:var(--bordeaux);font-weight:700}
+.quand{border-top:2px dashed var(--or);border-bottom:2px dashed var(--or);padding:10px;margin:16px 0}
+.signature{font-style:italic;margin:0}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
-  <canvas id="snow"></canvas>
+<canvas id="neige" aria-hidden="true"></canvas>
+<main>
+ <section id="accueil" class="active">
+  <h1 data-t="titre"></h1>
+  <p data-t="intro"></p>
+  <div class="enveloppe" id="enveloppe" aria-hidden="true">
+   <div class="rabat"></div><div class="sceau">C</div><div class="destinataire" data-t="destinataire"></div>
+  </div>
+  <button type="button" class="btn" id="ouvrir" data-t="boutonOuvrir"></button>
+ </section>
 
-  <main class="container">
-    <!-- ÉCRAN 1 : ACCUEIL -->
-    <section id="screen-intro" class="screen active">
-      <div class="badge">Édition spéciale Noël</div>
-      <div class="envelope-icon">✉️</div>
-      <h1>Pour Charlotte</h1>
-      <p>
-        Avant de découvrir ton cadeau de Noël, tu dois passer une toute petite épreuve…
-        (Promis, la dernière question est la plus importante.)
-      </p>
-      <button class="btn" onclick="startQuiz()">Ouvrir mon enveloppe</button>
-    </section>
+ <section id="quiz">
+  <p class="progres" id="progres"></p>
+  <h2 id="question"></h2>
+  <div id="liste"></div>
+  <p id="retour" aria-live="polite"></p>
+ </section>
 
-    <!-- ÉCRAN 2 : QUIZ -->
-    <section id="screen-quiz" class="screen">
-      <div class="progress" id="quiz-progress">Question 1 / 3</div>
-      <h2 id="quiz-question"></h2>
-      <div class="options" id="quiz-options"></div>
-      <div class="feedback" id="quiz-feedback"></div>
-    </section>
+ <section id="gratter">
+  <h2 data-t="titreGrattage"></h2>
+  <p data-t="consigneGrattage"></p>
+  <div class="carte">
+   <div class="secret" aria-live="polite"><span id="emoji"></span><strong id="lot"></strong><p id="accroche"></p></div>
+   <canvas id="grattage"></canvas>
+  </div>
+  <button type="button" class="btn" id="voirBillet" data-t="boutonBillet" hidden></button>
+ </section>
 
-    <!-- ÉCRAN 3 : CARTE À GRATTER -->
-    <section id="screen-scratch" class="screen">
-      <div class="badge">Ton billet est prêt</div>
-      <h2>Gratte la carte dorée</h2>
-      <p>Passe ton doigt (ou la souris) sur l'or pour révéler la surprise qu'on va vivre après la fin de saison.</p>
-      <div class="scratch-wrapper">
-        <div class="scratch-secret">
-          <div class="dest-title" id="scratch-title"></div>
-          <div class="dest-sub">Après la fin de saison • Juste tous les deux</div>
-        </div>
-        <canvas id="scratchCanvas"></canvas>
-      </div>
-      <button class="btn" id="btn-reveal" style="display:none; margin-top:10px;" onclick="showTicket()">
-        Voir mon billet officiel
-      </button>
-    </section>
+ <section id="final">
+  <article class="billet">
+   <header data-t="titreBillet"></header>
+   <div class="corps">
+    <p data-t="beneficiaire"></p>
+    <p class="destination" id="destination"></p>
+    <p id="detail"></p>
+    <p class="quand" data-t="quand"></p>
+    <p data-t="motNoel"></p>
+    <p class="signature" data-t="signature"></p>
+   </div>
+  </article>
+  <button type="button" class="btn" id="recommencer" data-t="boutonRecommencer"></button>
+ </section>
+</main>
 
-    <!-- ÉCRAN 4 : BILLET FINAL -->
-    <section id="screen-ticket" class="screen">
-      <div class="badge">Joyeux Noël</div>
-      <h2>C'est validé !</h2>
-      <div class="ticket">
-        <div class="ticket-header">
-          <span>Billet Cadeau</span>
-          <span>Après fin de saison</span>
-        </div>
-        <div class="ticket-dest" id="ticket-dest"></div>
-        <div class="ticket-meta">
-          <strong>Pour :</strong> Charlotte<br />
-          <strong>Quand :</strong> Après la fin de saison<br />
-          <strong>Programme :</strong> 100% détente, souvenirs et nous deux
-        </div>
-        <div class="ticket-note" id="ticket-note">
-          Joyeux Noël mon amour. Comme c'est toi qui as choisi, je m'occupe de tout organiser pour qu'on passe un week-end incroyable.
-        </div>
-      </div>
-      <button class="btn" style="margin-top:18px;" onclick="restart()">Revoir depuis le début</button>
-    </section>
-  </main>
-
-  <script>
-    // =====================================================
-    // BLOC FACILE À MODIFIER (si tu veux changer un texte)
-    // =====================================================
-    const QUIZ = [
-      {
-        question: "Quelle est notre meilleure façon de profiter d'une vraie journée de repos à deux ?",
-        options: [
-          "Rester sous le plaid avec une bonne série et de quoi grignoter",
-          "Partir à l'aventure sans regarder l'heure",
-          "Faire une longue balade suivie d'un bon restau"
-        ],
-        // Tu peux mettre l'index de la bonne réponse (0 = 1ère, 1 = 2ème, 2 = 3ème)
-        correct: 0,
-        anyAnswer: false,
-        hint: "Presque ! Essaie une autre option 😉"
-      },
-      {
-        question: "Qui a toujours le dernier mot pour choisir le film ou la destination du soir ?",
-        options: [
-          "Charlotte, évidemment",
-          "Toi, mais seulement quand j'accepte",
-          "On négocie pendant 45 minutes avant de s'endormir"
-        ],
-        correct: 0,
-        anyAnswer: false,
-        hint: "Allez, tu le sais très bien… 😉"
-      },
-      {
-        // Question 3 : PAS de bonne réponse, elle choisit son cadeau !
-        question: "Pour ton cadeau après la fin de saison, qu'est-ce qui te ferait le plus rêver ?",
-        options: [
-          "Un week-end à Val d'Isère",
-          "Un week-end au bord de la mer",
-          "Un week-end dans un parc d'attractions",
-          "Un week-end dans une ville d'Europe (ou proche Europe)"
-        ],
-        anyAnswer: true
-      }
-    ];
-
-    // =====================================================
-    // LOGIQUE DU SITE
-    // =====================================================
-    let currentQ = 0;
-    let chosenGift = "Un week-end surprise";
-
-    function showScreen(id) {
-      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-      document.getElementById(id).classList.add('active');
+<script>
+/* ===================== CONFIG : modifiez les textes ici =====================
+   Gardez les guillemets et les virgules. Utilisez l'apostrophe ’ dans vos textes.
+   "bonne" = numéro de la bonne réponse : 0 = la 1re, 1 = la 2e, 2 = la 3e.   */
+const CONFIG = {
+  textes: {
+    titre: "Joyeux Noël, Charlotte",
+    intro: "Une enveloppe t’attend au pied du sapin.",
+    destinataire: "Pour Charlotte",
+    boutonOuvrir: "Ouvrir mon enveloppe",
+    titreGrattage: "Ta carte dorée",
+    consigneGrattage: "Gratte avec ton doigt.",
+    boutonBillet: "Afficher mon billet officiel",
+    titreBillet: "Billet cadeau officiel",
+    beneficiaire: "Offert à Charlotte pour Noël",
+    quand: "Rendez-vous après la fin de saison",
+    motNoel: "Mon plus beau cadeau, c’est le temps passé avec toi. Alors je nous en offre un peu plus, rien qu’à nous deux. Joyeux Noël, mon amour.",
+    signature: "Avec tout mon cœur",
+    boutonRecommencer: "Recommencer"
+  },
+  quiz: [
+    {
+      question: "Veux-tu un cadeau pour Noël ?",
+      reponses: ["Oui", "Non"],
+      bonne: 0,
+      bravo: "Je m’en doutais un peu !",
+      rate: "Vraiment ? Essaie encore…"
+    },
+    {
+      question: "Qui a raison quand nous ne sommes pas d’accord ?",
+      reponses: ["Alexis", "Match nul", "Charlotte, même quand elle a tort"],
+      bonne: 2,
+      bravo: "Je le reconnais officiellement. Profites-en, c’est Noël.",
+      rate: "Réfléchis bien, la réponse est très à ton avantage !"
     }
+  ],
+  choixLibre: {
+    question: "Quelle escapade te fait envie ?",
+    options: [
+      { emoji: "🏔️", titre: "Un week-end à Val d'Isère", accroche: "La montagne, pour le plaisir cette fois.", detail: "Air pur, bon repas au chaud et grasse matinée face aux sommets." },
+      { emoji: "🌊", titre: "Un week-end au bord de la mer", accroche: "Les pieds dans le sable, la tête au repos.", detail: "Balades au bord de l’eau, embruns et coucher de soleil à deux." },
+      { emoji: "🎢", titre: "Un week-end dans un parc d'attractions", accroche: "Prépare-toi à crier !", detail: "Des manèges, des sucreries et ma main à serrer dans les descentes." },
+      { emoji: "✈️", titre: "Un week-end dans une ville d'Europe (ou proche Europe)", accroche: "Fais ta valise, on s’envole (ou presque).", detail: "Des ruelles à explorer, de bonnes tables et une ville que tu choisiras avec moi." }
+    ]
+  }
+};
+/* ===================== Fin de la configuration ===================== */
 
-    function startQuiz() {
-      currentQ = 0;
-      renderQuestion();
-      showScreen('screen-quiz');
-    }
+const $ = id => document.getElementById(id);
+document.querySelectorAll("[data-t]").forEach(e => e.textContent = CONFIG.textes[e.dataset.t]);
 
-    function renderQuestion() {
-      const q = QUIZ[currentQ];
-      document.getElementById('quiz-progress').textContent = `Question ${currentQ + 1} / ${QUIZ.length}`;
-      document.getElementById('quiz-question').textContent = q.question;
-      document.getElementById('quiz-feedback').textContent = q.anyAnswer
-        ? "Il n'y a pas de mauvaise réponse : c'est toi qui décides ! ✨"
-        : "";
+let etape = 0, choix = null, verrou = false, minuteur = null;
 
-      const container = document.getElementById('quiz-options');
-      container.innerHTML = '';
+function afficher(id) {
+  document.querySelectorAll("section").forEach(s => s.classList.toggle("active", s.id === id));
+  window.scrollTo(0, 0);
+}
+function plusTard(fn, ms) { clearTimeout(minuteur); minuteur = setTimeout(fn, ms); }
 
-      q.options.forEach((opt, idx) => {
-        const btn = document.createElement('button');
-        btn.className = 'option-btn';
-        btn.textContent = opt;
-        btn.onclick = () => handleAnswer(btn, idx, opt);
-        container.appendChild(btn);
-      });
-    }
+$("ouvrir").addEventListener("click", () => {
+  if (verrou) return;
+  verrou = true;
+  $("enveloppe").classList.add("ouverte");
+  plusTard(() => { etape = 0; question(); afficher("quiz"); }, 900);
+});
 
-    function handleAnswer(btn, idx, text) {
-      const q = QUIZ[currentQ];
-      const feedback = document.getElementById('quiz-feedback');
+function question() {
+  verrou = false;
+  const libre = etape === CONFIG.quiz.length;
+  const q = libre ? CONFIG.choixLibre : CONFIG.quiz[etape];
+  $("progres").textContent = "Question " + (etape + 1) + " sur " + (CONFIG.quiz.length + 1);
+  $("question").textContent = q.question;
+  $("retour").textContent = "";
+  $("liste").replaceChildren();
+  (libre ? q.options : q.reponses).forEach((r, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "choix";
+    b.textContent = libre ? r.emoji + "  " + r.titre : r;
+    b.addEventListener("click", () => libre ? choisir(r, b) : repondre(q, i, b));
+    $("liste").appendChild(b);
+  });
+}
 
-      if (q.anyAnswer) {
-        chosenGift = text;
-        btn.classList.add('correct');
-        feedback.textContent = "Excellent choix ! Préparation de ton billet…";
-        setTimeout(() => {
-          prepareScratchCard();
-          showScreen('screen-scratch');
-        }, 700);
-        return;
-      }
+function repondre(q, i, b) {
+  if (verrou) return;
+  if (i === q.bonne) {
+    verrou = true;
+    b.classList.add("bon");
+    $("retour").textContent = q.bravo;
+    plusTard(() => { etape++; question(); }, 2000);
+  } else {
+    b.classList.remove("secoue");
+    void b.offsetWidth; // relance l'animation
+    b.classList.add("faux", "secoue");
+    $("retour").textContent = q.rate;
+    if (navigator.vibrate) navigator.vibrate(120);
+  }
+}
 
-      if (idx === q.correct) {
-        btn.classList.add('correct');
-        feedback.textContent = "Parfait ! Question suivante…";
-        setTimeout(() => {
-          currentQ++;
-          renderQuestion();
-        }, 650);
-      } else {
-        btn.classList.add('wrong');
-        feedback.textContent = q.hint || "Essaie encore !";
-        const card = document.querySelector('.container');
-        card.classList.remove('shake');
-        void card.offsetWidth;
-        card.classList.add('shake');
-      }
-    }
+function choisir(option, b) {
+  if (verrou) return;
+  verrou = true;
+  choix = option;
+  b.classList.add("bon");
+  $("retour").textContent = "Excellent choix !";
+  plusTard(() => {
+    $("emoji").textContent = choix.emoji;
+    $("lot").textContent = choix.titre;
+    $("accroche").textContent = choix.accroche;
+    afficher("gratter");
+    preparerCarte();
+  }, 1200);
+}
 
-    function prepareScratchCard() {
-      document.getElementById('scratch-title').textContent = chosenGift;
-      document.getElementById('ticket-dest').textContent = chosenGift;
-      document.getElementById('btn-reveal').style.display = 'none';
+/* Carte à gratter */
+const carte = $("grattage"), ctx = carte.getContext("2d", { willReadFrequently: true });
+let gratte = false, dernier = null, revele = false, largeur = 0;
 
-      const canvas = document.getElementById('scratchCanvas');
-      const rect = canvas.parentElement.getBoundingClientRect();
-      canvas.width = rect.width;
-      canvas.height = rect.height;
-      const ctx = canvas.getContext('2d');
+function preparerCarte() {
+  revele = false; gratte = false;
+  carte.classList.remove("fini");
+  $("voirBillet").hidden = true;
+  const r = carte.getBoundingClientRect();
+  largeur = carte.width = Math.round(r.width);
+  carte.height = Math.round(r.height);
+  ctx.globalCompositeOperation = "source-over";
+  const g = ctx.createLinearGradient(0, 0, carte.width, carte.height);
+  [[0, "#9c7830"], [.3, "#f3dfa6"], [.55, "#b8914a"], [.8, "#ead18f"], [1, "#94712c"]].forEach(c => g.addColorStop(...c));
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, carte.width, carte.height);
+}
+function position(e) {
+  const r = carte.getBoundingClientRect();
+  return { x: (e.clientX - r.left) * carte.width / r.width, y: (e.clientY - r.top) * carte.height / r.height };
+}
+function trait(p) {
+  ctx.globalCompositeOperation = "destination-out";
+  ctx.lineWidth = 46;
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.moveTo(dernier.x, dernier.y);
+  ctx.lineTo(p.x + .1, p.y);
+  ctx.stroke();
+  dernier = p;
+}
+function devoiler() {
+  revele = true; gratte = false;
+  carte.classList.add("fini");
+  $("voirBillet").hidden = false;
+}
+function arreter() {
+  if (!gratte) return;
+  gratte = false;
+  const d = ctx.getImageData(0, 0, carte.width, carte.height).data;
+  let vides = 0, total = 0;
+  for (let i = 3; i < d.length; i += 4) { total++; if (d[i] === 0) vides++; }
+  if (vides / total > .99) devoiler();
+}
+carte.addEventListener("pointerdown", e => {
+  e.preventDefault();
+  gratte = true;
+  carte.setPointerCapture(e.pointerId);
+  dernier = position(e);
+  trait(dernier);
+});
+carte.addEventListener("pointermove", e => { if (gratte) trait(position(e)); });
+carte.addEventListener("pointerup", arreter);
+carte.addEventListener("pointercancel", arreter);
+window.addEventListener("resize", () => {
+  const l = Math.round(carte.getBoundingClientRect().width);
+  if (l && l !== largeur && !revele) preparerCarte();
+});
 
-      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-      grad.addColorStop(0, '#c89b2b');
-      grad.addColorStop(0.5, '#f1dc8a');
-      grad.addColorStop(1, '#b6861b');
-      ctx.globalCompositeOperation = 'source-over';
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+$("voirBillet").addEventListener("click", () => {
+  $("destination").textContent = choix.emoji + " " + choix.titre;
+  $("detail").textContent = choix.detail;
+  afficher("final");
+});
+$("recommencer").addEventListener("click", () => {
+  clearTimeout(minuteur);
+  etape = 0; choix = null; verrou = false;
+  $("enveloppe").classList.remove("ouverte");
+  afficher("accueil");
+});
 
-      ctx.fillStyle = '#3b2b05';
-      ctx.font = '600 16px Montserrat, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('✨ Gratte ici pour découvrir ✨', canvas.width / 2, canvas.height / 2 + 6);
-
-      let drawing = false;
-      function getPos(e) {
-        const r = canvas.getBoundingClientRect();
-        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-        return { x: clientX - r.left, y: clientY - r.top };
-      }
-
-      function scratch(e) {
-        if (!drawing) return;
-        e.preventDefault();
-        const p = getPos(e);
-        ctx.globalCompositeOperation = 'destination-out';
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, 26, 0, Math.PI * 2);
-        ctx.fill();
-        document.getElementById('btn-reveal').style.display = 'inline-block';
-      }
-
-      canvas.onmousedown = () => { drawing = true; };
-      canvas.onmouseup = () => { drawing = false; };
-      canvas.onmouseleave = () => { drawing = false; };
-      canvas.onmousemove = scratch;
-
-      canvas.ontouchstart = (e) => { drawing = true; scratch(e); };
-      canvas.ontouchend = () => { drawing = false; };
-      canvas.ontouchmove = scratch;
-    }
-
-    function showTicket() {
-      showScreen('screen-ticket');
-    }
-
-    function restart() {
-      showScreen('screen-intro');
-    }
-
-    // Neige douce
-    const snow = document.getElementById('snow');
-    const sctx = snow.getContext('2d');
-    let flakes = [];
-    function resizeSnow() {
-      snow.width = window.innerWidth;
-      snow.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resizeSnow);
-    resizeSnow();
-
-    for (let i = 0; i < 65; i++) {
-      flakes.push({
-        x: Math.random() * snow.width,
-        y: Math.random() * snow.height,
-        r: Math.random() * 2.5 + 1,
-        s: Math.random() * 0.8 + 0.35
-      });
-    }
-
-    function drawSnow() {
-      sctx.clearRect(0, 0, snow.width, snow.height);
-      sctx.fillStyle = 'rgba(255,255,255,0.75)';
-      sctx.beginPath();
-      flakes.forEach(f
+/* Neige */
+const ciel = $("neige"), c = ciel.getContext("2d");
+const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const flocons = Array.from({ length: 90 }, () => ({ x: Math.random(), y: Math.random(), r: Math.random() * 2.3 + .7, p: Math.random() * 6 }));
+function taille() { ciel.width = innerWidth; ciel.height = innerHeight; if (calme) neiger(0); }
+function neiger(t) {
+  c.clearRect(0, 0, ciel.width, ciel.height);
+  c.fillStyle = "rgba(255,255,255,.65)";
+  flocons.forEach(f => {
+    if (!calme) f.y = (f.y + f.r * .00045) % 1;
+    c.beginPath();
+    c.arc(f.x * ciel.width + Math.sin(t / 1400 + f.p) * 14, f.y * ciel.height, f.r, 0, 7);
+    c.fill();
+  });
+  if (!calme) requestAnimationFrame(neiger);
+}
+addEventListener("resize", taille);
+taille();
+if (!calme) requestAnimationFrame(neiger);
+</script>
+</body>
+</html>
