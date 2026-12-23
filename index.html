@@ -1,798 +1,529 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Joyeux Noël Charlotte ✨</title>
-    
-    <!-- Polices élégantes et festives -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-    
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-                        sans: ['"Inter"', 'sans-serif'],
-                    },
-                    colors: {
-                        forest: {
-                            950: '#071712',
-                            900: '#0c261d',
-                            800: '#133a2d',
-                        },
-                        burgundy: {
-                            900: '#3f0d16',
-                            800: '#5c1421',
-                            700: '#7a1c2e',
-                        },
-                        gold: {
-                            200: '#f5e4b8',
-                            300: '#e8c97a',
-                            400: '#d4af37',
-                            500: '#b89128',
-                        },
-                        cream: '#fdf8f0',
-                    }
-                }
-            }
-        }
-    </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pour Charlotte — Surprise de Noël</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #0e1d18;
+      --bg-card: #162b24;
+      --bordeaux: #6d1f28;
+      --gold: #d4af37;
+      --gold-light: #f3e5ab;
+      --cream: #faf6f0;
+      --text-muted: #c9d1cd;
+    }
 
-    <style>
-        /* Fond cocooning de Noël avec halo chaleureux */
-        body {
-            background: radial-gradient(circle at 50% 0%, #1c4738 0%, #0d261e 45%, #071712 100%);
-            color: #fdf8f0;
-            min-height: 100vh;
-            overflow-x: hidden;
-            -webkit-tap-highlight-color: transparent;
-        }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
-        /* Lumières de Noël douces en arrière-plan */
-        .ambient-light {
-            position: fixed;
-            border-radius: 50%;
-            filter: blur(80px);
-            opacity: 0.25;
-            pointer-events: none;
-            z-index: 0;
-        }
+    body {
+      min-height: 100vh;
+      font-family: 'Montserrat', sans-serif;
+      background: radial-gradient(circle at top, #1b382f 0%, var(--bg-dark) 70%);
+      color: var(--cream);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+      position: relative;
+    }
 
-        /* Canvas de neige et confettis */
-        #snow-canvas, #confetti-canvas {
-            position: fixed;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-        }
-        #snow-canvas { z-index: 1; }
-        #confetti-canvas { z-index: 50; }
+    /* Neige animée */
+    #snow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
 
-        /* Cartes effet verre dépoli chaleureux */
-        .glass-card {
-            background: linear-gradient(145deg, rgba(19, 58, 45, 0.72), rgba(7, 23, 18, 0.85));
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(232, 201, 122, 0.28);
-            box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-        }
+    .container {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 480px;
+      background: rgba(22, 43, 36, 0.92);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      border-radius: 20px;
+      padding: 32px 26px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(6px);
+      text-align: center;
+    }
 
-        /* Bouton doré festif */
-        .btn-gold {
-            background: linear-gradient(135deg, #f5e4b8 0%, #d4af37 50%, #b89128 100%);
-            color: #13221c;
-            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.6);
-            transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .btn-gold:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 30px rgba(212, 175, 55, 0.5);
-        }
-        .btn-gold:active {
-            transform: scale(0.97);
-        }
+    h1, h2 {
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--gold-light);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
 
-        /* Transitions fluides entre les étapes */
-        .stage {
-            display: none;
-            opacity: 0;
-            transform: translateY(18px) scale(0.98);
-            transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-        .stage.active {
-            display: flex;
-        }
-        .stage.visible {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-        }
+    h1 { font-size: 2.2rem; margin-bottom: 10px; }
+    h2 { font-size: 1.7rem; margin-bottom: 14px; }
 
-        /* Animation de secousse pour mauvaise réponse */
-        @keyframes shake {
-            0%, 100% { transform: translateX(0); }
-            20%, 60% { transform: translateX(-8px); }
-            40%, 80% { transform: translateX(8px); }
-        }
-        .animate-shake {
-            animation: shake 0.45s ease-in-out;
-        }
+    p {
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
 
-        /* Flottement doux du cadeau */
-        @keyframes floatSlow {
-            0%, 100% { transform: translateY(0px) rotate(0deg); }
-            50% { transform: translateY(-8px) rotate(1.5deg); }
-        }
-        .animate-float {
-            animation: floatSlow 3.8s ease-in-out infinite;
-        }
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--gold);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
 
-        /* Effet brillance subtile sur le ticket */
-        .ticket-shimmer {
-            background: linear-gradient(
-                115deg,
-                rgba(255, 255, 255, 0) 20%,
-                rgba(245, 228, 184, 0.16) 50%,
-                rgba(255, 255, 255, 0) 80%
-            );
-            background-size: 200% 100%;
-            animation: shimmer 5s linear infinite;
-        }
-        @keyframes shimmer {
-            0% { background-position: 200% 0; }
-            100% { background-position: -200% 0; }
-        }
+    .btn {
+      display: inline-block;
+      width: 100%;
+      background: linear-gradient(135deg, var(--gold) 0%, #b88a1e 100%);
+      color: #141414;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 20px;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
 
-        /* Encoches du billet de voyage vintage */
-        .ticket-container {
-            position: relative;
-            background: linear-gradient(155deg, #fdf8f0 0%, #f4ebd8 100%);
-            color: #1f1a14;
-            border: 2px solid #d4af37;
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
-        }
-        .ticket-notch {
-            position: absolute;
-            width: 24px;
-            height: 24px;
-            background: #0c241c;
-            border: 2px solid #d4af37;
-            border-radius: 50%;
-            top: 52%;
-            transform: translateY(-50%);
-            z-index: 10;
-        }
-        .ticket-notch.left { left: -14px; }
-        .ticket-notch.right { right: -14px; }
+    .btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.3);
+    }
 
-        /* Zone à gratter */
-        #scratch-wrapper {
-            position: relative;
-            width: 100%;
-            max-width: 340px;
-            height: 210px;
-            margin: 0 auto;
-            border-radius: 1.25rem;
-            overflow: hidden;
-            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
-            border: 2px solid rgba(232, 201, 122, 0.7);
-            user-select: none;
-            -webkit-user-select: none;
-            touch-action: none;
-        }
-        #scratch-canvas {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            cursor: grab;
-            z-index: 10;
-            transition: opacity 0.6s ease;
-        }
-        #scratch-canvas:active {
-            cursor: grabbing;
-        }
-    </style>
+    .screen { display: none; animation: fadeIn 0.45s ease; }
+    .screen.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+    .shake { animation: shake 0.35s ease; }
+
+    /* Quiz */
+    .progress {
+      font-size: 0.8rem;
+      color: var(--gold);
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .option-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      color: var(--cream);
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
+      text-align: left;
+    }
+
+    .option-btn:hover {
+      background: rgba(212, 175, 55, 0.15);
+      border-color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    .option-btn.wrong {
+      background: rgba(109, 31, 40, 0.65);
+      border-color: #d9534f;
+    }
+
+    .option-btn.correct {
+      background: rgba(46, 125, 85, 0.55);
+      border-color: #6bd69b;
+    }
+
+    .feedback {
+      min-height: 22px;
+      font-size: 0.85rem;
+      margin-top: 12px;
+      color: var(--gold-light);
+    }
+
+    /* Carte à gratter */
+    .scratch-wrapper {
+      position: relative;
+      width: 100%;
+      height: 190px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid var(--gold);
+      margin: 18px 0 12px;
+      background: linear-gradient(135deg, var(--bordeaux) 0%, #441218 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      user-select: none;
+    }
+
+    .scratch-secret {
+      text-align: center;
+    }
+    .scratch-secret .dest-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.75rem;
+      color: var(--gold-light);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .scratch-secret .dest-sub {
+      font-size: 0.88rem;
+      color: var(--cream);
+    }
+
+    #scratchCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    /* Billet final */
+    .ticket {
+      background: var(--cream);
+      color: #1c1c1c;
+      border-radius: 16px;
+      padding: 22px 18px;
+      margin-top: 16px;
+      border: 2px dashed var(--gold);
+      text-align: left;
+      position: relative;
+    }
+
+    .ticket-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #ddd4c4;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      font-size: 0.72rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--bordeaux);
+      font-weight: 600;
+    }
+
+    .ticket-dest {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--bg-dark);
+      margin-bottom: 6px;
+    }
+
+    .ticket-meta {
+      font-size: 0.88rem;
+      color: #4a4a4a;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .ticket-note {
+      font-size: 0.85rem;
+      font-style: italic;
+      color: var(--bordeaux);
+      background: #f5eee2;
+      padding: 10px 12px;
+      border-radius: 10px;
+    }
+
+    .envelope-icon {
+      font-size: 3.4rem;
+      margin-bottom: 10px;
+    }
+  </style>
 </head>
-<body class="font-sans antialiased selection:bg-gold-300 selection:text-forest-950">
-
-    <!-- Lumières d'ambiance chaudes -->
-    <div class="ambient-light w-72 h-72 bg-burgundy-700 top-[-4rem] left-[-4rem]"></div>
-    <div class="ambient-light w-80 h-80 bg-gold-400 bottom-[-6rem] right-[-4rem]"></div>
-
-    <!-- Canvas neige (arrière-plan) et confettis (premier plan) -->
-    <canvas id="snow-canvas"></canvas>
-    <canvas id="confetti-canvas"></canvas>
-
-    <!-- Conteneur principal centré -->
-    <main class="relative z-10 min-h-screen w-full max-w-lg mx-auto px-5 py-8 flex flex-col justify-center items-center">
-
-        <!-- =========================================
-             ÉTAPE 1 : ACCUEIL & ENVELOPPE CADEAU
-             ========================================= -->
-        <section id="stage-welcome" class="stage active visible w-full flex-col items-center text-center">
-            <div class="glass-card w-full rounded-3xl p-8 sm:p-10 relative overflow-hidden">
-                <!-- Guirlande subtile en haut -->
-                <div class="text-gold-300/80 text-xs uppercase tracking-[0.28em] font-medium mb-6 flex items-center justify-center gap-2">
-                    <span>✦</span> 25 Décembre <span>✦</span>
-                </div>
-
-                <!-- Illustration Cadeau SVG animée -->
-                <div class="animate-float my-4 flex justify-center">
-                    <div class="relative w-28 h-28 flex items-center justify-center">
-                        <div class="absolute inset-0 bg-gold-400/20 rounded-full blur-xl"></div>
-                        <svg viewBox="0 0 120 120" class="w-24 h-24 drop-shadow-[0_12px_20px_rgba(0,0,0,0.45)]" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <!-- Boîte bordeaux -->
-                            <rect x="20" y="50" width="80" height="54" rx="8" fill="#6b1826" stroke="#e8c97a" stroke-width="2.5"/>
-                            <!-- Couvercle -->
-                            <rect x="14" y="34" width="92" height="20" rx="6" fill="#821f30" stroke="#f5e4b8" stroke-width="2.5"/>
-                            <!-- Ruban vertical doré -->
-                            <rect x="52" y="34" width="16" height="70" fill="#d4af37"/>
-                            <!-- Ruban horizontal doré -->
-                            <rect x="20" y="70" width="80" height="12" fill="#d4af37"/>
-                            <!-- Nœud papillon doré -->
-                            <path d="M60 34 C46 12, 24 14, 30 30 C33 38, 48 36, 60 34 Z" fill="#f5e4b8" stroke="#b89128" stroke-width="2"/>
-                            <path d="M60 34 C74 12, 96 14, 90 30 C87 38, 72 36, 60 34 Z" fill="#f5e4b8" stroke="#b89128" stroke-width="2"/>
-                            <circle cx="60" cy="34" r="7" fill="#d4af37" stroke="#f5e4b8" stroke-width="2"/>
-                        </svg>
-                    </div>
-                </div>
-
-                <h1 class="font-serif text-4xl sm:text-5xl font-semibold text-gold-200 tracking-wide mt-4 leading-tight">
-                    Joyeux Noël<br><span class="italic text-cream">Charlotte</span> ✨
-                </h1>
-
-                <p class="text-cream/80 text-sm sm:text-base leading-relaxed mt-4 mb-8 font-light max-w-xs mx-auto">
-                    Un petit secret se cache ici...<br>
-                    Es-tu prête à débloquer ta surprise ?
-                </p>
-
-                <button onclick="goToStage('quiz')" class="btn-gold w-full sm:w-auto px-9 py-4 rounded-full font-semibold text-sm tracking-wider uppercase flex items-center justify-center gap-2 mx-auto">
-                    <span>Ouvrir mon cadeau</span>
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
-                    </svg>
-                </button>
-            </div>
-        </section>
-
-        <!-- =========================================
-             ÉTAPE 2 : MINI-QUIZ DE COUPLE
-             ========================================= -->
-        <section id="stage-quiz" class="stage w-full flex-col items-center">
-            <div class="glass-card w-full rounded-3xl p-6 sm:p-8">
-                
-                <!-- En-tête et barre de progression -->
-                <div class="flex items-center justify-between text-xs uppercase tracking-[0.2em] text-gold-300/90 mb-3">
-                    <span>Déblocage du secret</span>
-                    <span id="quiz-counter">0 / 3</span>
-                </div>
-
-                <div class="flex items-center gap-2 mb-7">
-                    <div class="h-1.5 flex-1 rounded-full bg-forest-950/70 overflow-hidden border border-gold-300/20">
-                        <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-gold-400 to-gold-200 transition-all duration-500 ease-out" style="width: 0%;"></div>
-                    </div>
-                    <div id="quiz-stars" class="flex gap-1 text-sm">
-                        <span class="opacity-30 transition-all duration-300">❄️</span>
-                        <span class="opacity-30 transition-all duration-300">❄️</span>
-                        <span class="opacity-30 transition-all duration-300">❄️</span>
-                    </div>
-                </div>
-
-                <!-- Zone de la question -->
-                <div id="question-container" class="transition-opacity duration-300">
-                    <h2 id="question-text" class="font-serif text-2xl sm:text-3xl font-medium text-cream leading-snug mb-6 text-center">
-                        <!-- Injecté par JS -->
-                    </h2>
-
-                    <!-- Options de réponse -->
-                    <div id="options-list" class="flex flex-col gap-3">
-                        <!-- Injecté par JS -->
-                    </div>
-                </div>
-
-                <!-- Message de feedback (erreur drôle ou succès) -->
-                <div id="quiz-feedback" class="min-h-[3.2rem] mt-5 flex items-center justify-center text-center text-sm font-medium px-3 transition-all duration-300">
-                </div>
-            </div>
-        </section>
-
-        <!-- =========================================
-             ÉTAPE 3 : CARTE À GRATTER DORÉE
-             ========================================= -->
-        <section id="stage-scratch" class="stage w-full flex-col items-center text-center">
-            <div class="glass-card w-full rounded-3xl p-7 sm:p-8">
-                <div class="text-2xl mb-2">🎉</div>
-                <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-gold-200 leading-tight">
-                    Bravo mon amour !
-                </h2>
-                <p class="text-cream/80 text-sm sm:text-base mt-2 mb-6 font-light">
-                    Tu as débloqué ton cadeau... Gratte la carte dorée avec ton doigt pour découvrir ta surprise !
-                </p>
-
-                <!-- Carte à gratter HTML5 Canvas -->
-                <div id="scratch-wrapper">
-                    <!-- Ce qui est caché en dessous -->
-                    <div class="absolute inset-0 bg-gradient-to-br from-burgundy-800 via-burgundy-900 to-forest-950 flex flex-col items-center justify-center p-4 text-center">
-                        <span class="text-gold-300 text-xs uppercase tracking-[0.25em] mb-1">Destination Surprise</span>
-                        <div class="font-serif text-3xl font-bold text-cream leading-tight">Val d'Isère</div>
-                        <div class="text-gold-200 text-sm mt-1">Fin avril • Juste tous les deux</div>
-                        <div class="mt-3 text-xl">🏔️ ✨ ❤️</div>
-                    </div>
-
-                    <!-- Feuille d'or à gratter -->
-                    <canvas id="scratch-canvas"></canvas>
-                </div>
-
-                <!-- Bouton de secours / révélation directe -->
-                <button id="reveal-fallback-btn" onclick="revealFinalTicket()" class="mt-6 text-xs text-gold-200/75 hover:text-gold-200 underline underline-offset-4 transition-colors cursor-pointer">
-                    Ou cliquer ici pour tout révéler
-                </button>
-            </div>
-        </section>
-
-        <!-- =========================================
-             ÉTAPE 4 : BILLET FINAL DE VOYAGE
-             ========================================= -->
-        <section id="stage-ticket" class="stage w-full flex-col items-center">
-            
-            <!-- Le Billet de Luxe -->
-            <div class="ticket-container w-full rounded-3xl overflow-hidden p-1.5">
-                <div class="ticket-notch left"></div>
-                <div class="ticket-notch right"></div>
-
-                <div class="border border-gold-400/60 rounded-[1.25rem] px-6 py-7 sm:px-8 sm:py-8 relative overflow-hidden">
-                    <!-- Reflet doré animé -->
-                    <div class="ticket-shimmer absolute inset-0 pointer-events-none"></div>
-
-                    <!-- En-tête du billet -->
-                    <div class="relative z-10 text-center border-b border-dashed border-gold-500/50 pb-5">
-                        <div class="inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.25em] text-burgundy-800 bg-gold-200/60 px-3.5 py-1 rounded-full mb-3">
-                            <span>✦</span> Bon pour un séjour surprise <span>✦</span>
-                        </div>
-                        <p class="font-serif text-sm italic text-forest-800">Un week-end magique à la montagne</p>
-                        <h2 class="font-serif text-4xl sm:text-5xl font-bold text-burgundy-900 mt-1 tracking-tight">
-                            Val d'Isère <span class="inline-block text-3xl align-middle">🏔️✨</span>
-                        </h2>
-                    </div>
-
-                    <!-- Détails type carte d'embarquement -->
-                    <div class="relative z-10 grid grid-cols-2 gap-4 py-5 border-b border-dashed border-gold-500/50 text-left">
-                        <div>
-                            <span class="block text-[10px] uppercase tracking-[0.2em] text-stone-500 font-semibold">Date</span>
-                            <span class="font-serif text-xl font-bold text-forest-900">Fin avril</span>
-                        </div>
-                        <div class="text-right">
-                            <span class="block text-[10px] uppercase tracking-[0.2em] text-stone-500 font-semibold">Passagers</span>
-                            <span class="font-serif text-xl font-bold text-forest-900">Charlotte & Moi</span>
-                        </div>
-                        <div>
-                            <span class="block text-[10px] uppercase tracking-[0.2em] text-stone-500 font-semibold">Programme</span>
-                            <span class="text-sm font-medium text-burgundy-800">Détente & Nous deux</span>
-                        </div>
-                        <div class="text-right">
-                            <span class="block text-[10px] uppercase tracking-[0.2em] text-stone-500 font-semibold">Validité</span>
-                            <span class="text-sm font-medium text-burgundy-800">100% Confirmé ✓</span>
-                        </div>
-                    </div>
-
-                    <!-- Mot d'amour personnel -->
-                    <div class="relative z-10 pt-5 text-center">
-                        <p class="font-serif italic text-[1.08rem] sm:text-lg leading-relaxed text-stone-800">
-                            « Merci pour tout ce que tu es au quotidien, pour ton sourire et tous les moments qu'on partage. J'ai trop hâte de profiter de ce week-end rien qu'à nous deux à la montagne pour fêter ça comme il se doit ! Joyeux Noël ma chérie, je t'aime. ❤️ »
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Actions discrètes sous le billet -->
-            <div class="w-full mt-6 flex flex-col items-center gap-3 text-center">
-                <p class="text-xs text-cream/70 flex items-center gap-1.5">
-                    <span>📸</span> Fais une capture d'écran pour garder ton billet !
-                </p>
-                <div class="flex items-center gap-3">
-                    <button onclick="launchConfettiBurst()" class="px-5 py-2.5 rounded-full text-xs font-medium bg-forest-800/80 border border-gold-300/40 text-gold-200 hover:bg-forest-800 transition-colors">
-                        ✨ Relancer les confettis
-                    </button>
-                    <button onclick="restartExperience()" class="px-5 py-2.5 rounded-full text-xs font-medium bg-white/10 border border-white/20 text-cream/90 hover:bg-white/20 transition-colors">
-                        ↺ Recommencer
-                    </button>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <script>
-        /* =========================================================
-           1. DONNÉES DU QUIZ (Facilement modifiables)
-           ========================================================= */
-        const quizQuestions = [
-            {
-                question: "Quel est mon plus grand bonheur quand je suis avec toi ?",
-                options: [
-                    { text: "Dormir jusqu'à midi", correct: false, msg: "Pas mal, mais il y a encore mieux avec toi !" },
-                    { text: "Partir à l'aventure et rigoler avec toi", correct: true, msg: "Ouiii ! C'est exactement ça ma chérie ❤️" },
-                    { text: "Te regarder choisir un film pendant 45 minutes", correct: false, msg: "Haha, un grand classique... mais essaie encore !" },
-                    { text: "Finir ton assiette en douce", correct: false, msg: "J'avoue j'aime bien, mais ce n'est pas la bonne réponse 😉" }
-                ]
-            },
-            {
-                question: "De quoi avons-nous le plus besoin après cet hiver ?",
-                options: [
-                    { text: "D'une raclette de plus", correct: false, msg: "On ne dit jamais non à du fromage, mais il faut viser plus haut !" },
-                    { text: "D'un bon bol d'air, de détente et de nous deux", correct: true, msg: "Parfaitement ! Tu as tout compris ✨" },
-                    { text: "D'un nouveau réveil à 6h du mat", correct: false, msg: "Oula non, pitié ! Retente ta chance 😄" },
-                    { text: "D'un marathon de séries", correct: false, msg: "Sympa, mais j'ai beaucoup mieux en tête..." }
-                ]
-            },
-            {
-                question: "Quelle est la meilleure façon de fêter la fin de saison ?",
-                options: [
-                    { text: "Faire le ménage de printemps", correct: false, msg: "Euh... on repassera pour le côté romantique ! 😅" },
-                    { text: "Un week-end surprise juste tous les deux", correct: true, msg: "Bingo ! Tu viens de débloquer ton cadeau 🎁" },
-                    { text: "Rester sous la couette toute la semaine", correct: false, msg: "Tentant, mais prépare plutôt tes valises !" },
-                    { text: "Aller faire les courses un samedi après-midi", correct: false, msg: "Sûrement pas ! Essaie l'autre option 😉" }
-                ]
-            }
-        ];
-
-        let currentQuestionIndex = 0;
-        let isQuizTransitioning = false;
-        let hasRevealedScratch = false;
-
-        /* =========================================================
-           2. NAVIGATION ENTRE LES ÉTAPES
-           ========================================================= */
-        function goToStage(stageName) {
-            const stages = document.querySelectorAll('.stage');
-            stages.forEach(s => {
-                s.classList.remove('visible');
-                setTimeout(() => {
-                    if (!s.classList.contains('visible')) {
-                        s.classList.remove('active');
-                    }
-                }, 400);
-            });
-
-            setTimeout(() => {
-                const target = document.getElementById(`stage-${stageName}`);
-                if (target) {
-                    target.classList.add('active');
-                    // Force reflow pour déclencher la transition CSS
-                    void target.offsetWidth;
-                    target.classList.add('visible');
-
-                    if (stageName === 'quiz') {
-                        renderQuestion();
-                    } else if (stageName === 'scratch') {
-                        initScratchCard();
-                    } else if (stageName === 'ticket') {
-                        launchConfettiBurst();
-                    }
-                }
-            }, 420);
-        }
-
-        /* =========================================================
-           3. LOGIQUE DU QUIZ INTERACTIF
-           ========================================================= */
-        function renderQuestion() {
-            const q = quizQuestions[currentQuestionIndex];
-            const qText = document.getElementById('question-text');
-            const optionsList = document.getElementById('options-list');
-            const feedback = document.getElementById('quiz-feedback');
-            const counter = document.getElementById('quiz-counter');
-
-            counter.textContent = `${currentQuestionIndex} / ${quizQuestions.length}`;
-            qText.textContent = q.question;
-            feedback.textContent = '';
-            feedback.className = 'min-h-[3.2rem] mt-5 flex items-center justify-center text-center text-sm font-medium px-3 transition-all duration-300';
-            optionsList.innerHTML = '';
-
-            q.options.forEach((opt) => {
-                const btn = document.createElement('button');
-                btn.className = 'w-full text-left px-5 py-3.5 rounded-2xl border border-gold-300/25 bg-forest-950/60 hover:bg-forest-800/80 hover:border-gold-300/60 text-cream/95 text-sm sm:text-base transition-all duration-200 active:scale-[0.98]';
-                btn.textContent = opt.text;
-                btn.onclick = () => handleAnswer(btn, opt);
-                optionsList.appendChild(btn);
-            });
-        }
-
-        function handleAnswer(btn, option) {
-            if (isQuizTransitioning) return;
-            const feedback = document.getElementById('quiz-feedback');
-
-            if (option.correct) {
-                isQuizTransitioning = true;
-                btn.classList.remove('bg-forest-950/60', 'border-gold-300/25');
-                btn.classList.add('bg-gold-400', 'text-forest-950', 'border-gold-200', 'font-semibold', 'shadow-[0_0_20px_rgba(212,175,55,0.45)]');
-                
-                feedback.textContent = option.msg;
-                feedback.classList.add('text-gold-200');
-
-                currentQuestionIndex++;
-                updateQuizProgress();
-
-                setTimeout(() => {
-                    isQuizTransitioning = false;
-                    if (currentQuestionIndex < quizQuestions.length) {
-                        const container = document.getElementById('question-container');
-                        container.style.opacity = '0';
-                        setTimeout(() => {
-                            renderQuestion();
-                            container.style.opacity = '1';
-                        }, 260);
-                    } else {
-                        goToStage('scratch');
-                    }
-                }, 1100);
-            } else {
-                btn.classList.remove('animate-shake');
-                void btn.offsetWidth;
-                btn.classList.add('animate-shake', 'border-burgundy-700', 'bg-burgundy-900/70');
-                feedback.textContent = option.msg;
-                feedback.classList.remove('text-gold-200');
-                feedback.classList.add('text-rose-200');
-                setTimeout(() => {
-                    btn.classList.remove('border-burgundy-700', 'bg-burgundy-900/70');
-                }, 900);
-            }
-        }
-
-        function updateQuizProgress() {
-            const bar = document.getElementById('quiz-progress-bar');
-            const counter = document.getElementById('quiz-counter');
-            const stars = document.querySelectorAll('#quiz-stars span');
-
-            const pct = (currentQuestionIndex / quizQuestions.length) * 100;
-            bar.style.width = `${pct}%`;
-            counter.textContent = `${currentQuestionIndex} / ${quizQuestions.length}`;
-
-            stars.forEach((star, idx) => {
-                if (idx < currentQuestionIndex) {
-                    star.classList.remove('opacity-30');
-                    star.classList.add('opacity-100', 'scale-125');
-                } else {
-                    star.classList.add('opacity-30');
-                    star.classList.remove('opacity-100', 'scale-125');
-                }
-            });
-        }
-
-        /* =========================================================
-           4. CARTE À GRATTER (HTML5 Canvas Tactile + Souris)
-           ========================================================= */
-        function initScratchCard() {
-            hasRevealedScratch = false;
-            const canvas = document.getElementById('scratch-canvas');
-            const wrapper = document.getElementById('scratch-wrapper');
-            const ctx = canvas.getContext('2d');
-
-            const rect = wrapper.getBoundingClientRect();
-            canvas.width = rect.width || 320;
-            canvas.height = rect.height || 210;
-            canvas.style.opacity = '1';
-
-            // Feuille d'or texturée
-            const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-            grad.addColorStop(0, '#c89e2e');
-            grad.addColorStop(0.28, '#f5e4b8');
-            grad.addColorStop(0.55, '#d4af37');
-            grad.addColorStop(0.82, '#f0d893');
-            grad.addColorStop(1, '#aa801c');
-            ctx.globalCompositeOperation = 'source-over';
-            ctx.fillStyle = grad;
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-            // Petites paillettes dorées subtiles
-            for (let i = 0; i < 65; i++) {
-                ctx.fillStyle = Math.random() > 0.5 ? 'rgba(255,255,255,0.45)' : 'rgba(130,90,10,0.22)';
-                ctx.beginPath();
-                ctx.arc(Math.random() * canvas.width, Math.random() * canvas.height, Math.random() * 2 + 0.6, 0, Math.PI * 2);
-                ctx.fill();
-            }
-
-            // Texte d'invitation sur la feuille d'or
-            ctx.fillStyle = '#3b2806';
-            ctx.font = '600 18px "Cormorant Garamond", serif';
-            ctx.textAlign = 'center';
-            ctx.fillText('✦ GRATTE ICI ✦', canvas.width / 2, canvas.height / 2 - 4);
-            ctx.font = '400 12px "Inter", sans-serif';
-            ctx.fillStyle = 'rgba(59, 40, 6, 0.8)';
-            ctx.fillText('Pour découvrir ton cadeau', canvas.width / 2, canvas.height / 2 + 18);
-
-            let isDrawing = false;
-
-            function getPos(e) {
-                const r = canvas.getBoundingClientRect();
-                const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-                const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-                return {
-                    x: clientX - r.left,
-                    y: clientY - r.top
-                };
-            }
-
-            function scratch(e) {
-                if (!isDrawing || hasRevealedScratch) return;
-                e.preventDefault();
-                const pos = getPos(e);
-                ctx.globalCompositeOperation = 'destination-out';
-                ctx.beginPath();
-                ctx.arc(pos.x, pos.y, 26, 0, Math.PI * 2);
-                ctx.fill();
-                checkScratchPercentage();
-            }
-
-            function checkScratchPercentage() {
-                const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
-                let transparentPixels = 0;
-                const totalPixels = canvas.width * canvas.height;
-                // On échantillonne 1 pixel sur 16 pour rester ultra fluide
-                for (let i = 3; i < imageData.length; i += 64) {
-                    if (imageData[i] < 128) transparentPixels++;
-                }
-                const ratio = transparentPixels / (totalPixels / 16);
-                if (ratio > 0.42 && !hasRevealedScratch) {
-                    revealFinalTicket();
-                }
-            }
-
-            canvas.onmousedown = (e) => { isDrawing = true; scratch(e); };
-            window.onmouseup = () => { isDrawing = false; };
-            canvas.onmousemove = scratch;
-
-            canvas.ontouchstart = (e) => { isDrawing = true; scratch(e); };
-            canvas.ontouchend = () => { isDrawing = false; };
-            canvas.ontouchmove = scratch;
-        }
-
-        function revealFinalTicket() {
-            if (hasRevealedScratch) return;
-            hasRevealedScratch = true;
-            const canvas = document.getElementById('scratch-canvas');
-            if (canvas) canvas.style.opacity = '0';
-            launchConfettiBurst();
-            setTimeout(() => {
-                goToStage('ticket');
-            }, 950);
-        }
-
-        function restartExperience() {
-            currentQuestionIndex = 0;
-            hasRevealedScratch = false;
-            updateQuizProgress();
-            goToStage('welcome');
-        }
-
-        /* =========================================================
-           5. ANIMATION DE NEIGE DOUCE (Arrière-plan)
-           ========================================================= */
-        const snowCanvas = document.getElementById('snow-canvas');
-        const snowCtx = snowCanvas.getContext('2d');
-        let snowflakes = [];
-
-        function resizeCanvases() {
-            snowCanvas.width = window.innerWidth;
-            snowCanvas.height = window.innerHeight;
-            confettiCanvas.width = window.innerWidth;
-            confettiCanvas.height = window.innerHeight;
-        }
-
-        function initSnow() {
-            snowflakes = [];
-            const count = Math.min(Math.floor(window.innerWidth / 14), 70);
-            for (let i = 0; i < count; i++) {
-                snowflakes.push({
-                    x: Math.random() * snowCanvas.width,
-                    y: Math.random() * snowCanvas.height,
-                    r: Math.random() * 2.5 + 0.8,
-                    speedY: Math.random() * 0.7 + 0.25,
-                    speedX: Math.random() * 0.4 - 0.2,
-                    opacity: Math.random() * 0.55 + 0.2
-                });
-            }
-        }
-
-        function animateSnow() {
-            snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
-            snowflakes.forEach(f => {
-                snowCtx.beginPath();
-                snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-                snowCtx.fillStyle = `rgba(253, 248, 240, ${f.opacity})`;
-                snowCtx.fill();
-
-                f.y += f.speedY;
-                f.x += f.speedX;
-
-                if (f.y > snowCanvas.height) {
-                    f.y = -5;
-                    f.x = Math.random() * snowCanvas.width;
-                }
-                if (f.x > snowCanvas.width) f.x = 0;
-                if (f.x < 0) f.x = snowCanvas.width;
-            });
-            requestAnimationFrame(animateSnow);
-        }
-
-        /* =========================================================
-           6. SYSTÈME DE CONFETTIS DORÉS, ROUGES & BLANCS
-           ========================================================= */
-        const confettiCanvas = document.getElementById('confetti-canvas');
-        const confettiCtx = confettiCanvas.getContext('2d');
-        let confettis = [];
-        let confettiAnimating = false;
-
-        function launchConfettiBurst() {
-            const colors = ['#f5e4b8', '#d4af37', '#8f1d32', '#ffffff', '#e8c97a'];
-            for (let i = 0; i < 110; i++) {
-                confettis.push({
-                    x: confettiCanvas.width / 2,
-                    y: confettiCanvas.height * 0.42,
-                    vx: (Math.random() - 0.5) * 14,
-                    vy: (Math.random() - 0.85) * 15,
-                    size: Math.random() * 7 + 4,
-                    color: colors[Math.floor(Math.random() * colors.length)],
-                    rotation: Math.random() * 360,
-                    rotSpeed: (Math.random() - 0.5) * 12,
-                    gravity: 0.28,
-                    opacity: 1
-                });
-            }
-            if (!confettiAnimating) {
-                confettiAnimating = true;
-                animateConfetti();
-            }
-        }
-
-        function animateConfetti() {
-            confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
-            confettis = confettis.filter(c => c.opacity > 0.02);
-
-            confettis.forEach(c => {
-                c.x += c.vx;
-                c.y += c.vy;
-                c.vy += c.gravity;
-                c.vx *= 0.99;
-                c.rotation += c.rotSpeed;
-                c.opacity -= 0.009;
-
-                confettiCtx.save();
-                confettiCtx.translate(c.x, c.y);
-                confettiCtx.rotate((c.rotation * Math.PI) / 180);
-                confettiCtx.globalAlpha = Math.max(0, c.opacity);
-                confettiCtx.fillStyle = c.color;
-                confettiCtx.fillRect(-c.size / 2, -c.size / 4, c.size, c.size / 2);
-                confettiCtx.restore();
-            });
-
-            if (confettis.length > 0) {
-                requestAnimationFrame(animateConfetti);
-            } else {
-                confettiAnimating = false;
-            }
-        }
-
-        /* =========================================================
-           7. INITIALISATION AU CHARGEMENT
-           ========================================================= */
-        window.addEventListener('resize', () => {
-            resizeCanvases();
-            initSnow();
-        });
-
-        window.onload = function () {
-            resizeCanvases();
-            initSnow();
-            animateSnow();
-        };
-    </script>
-</body>
-</html>
+<body>
+  <canvas id="snow"></canvas>
+
+  <main class="container">
+    <!-- ÉCRAN 1 : ACCUEIL -->
+    <section id="screen-intro" class="screen active">
+      <div class="badge">Édition spéciale Noël</div>
+      <div class="envelope-icon">✉️</div>
+      <h1>Pour Charlotte</h1>
+      <p>
+        Avant de découvrir ton cadeau de Noël, tu dois passer une toute petite épreuve…
+        (Promis, la dernière question est la plus importante.)
+      </p>
+      <button class="btn" onclick="startQuiz()">Ouvrir mon enveloppe</button>
+    </section>
+
+    <!-- ÉCRAN 2 : QUIZ -->
+    <section id="screen-quiz" class="screen">
+      <div class="progress" id="quiz-progress">Question 1 / 3</div>
+      <h2 id="quiz-question"></h2>
+      <div class="options" id="quiz-options"></div>
+      <div class="feedback" id="quiz-feedback"></div>
+    </section>
+
+    <!-- ÉCRAN 3 : CARTE À GRATTER -->
+    <section id="screen-scratch" class="screen">
+      <div class="badge">Ton billet est prêt</div>
+      <h2>Gratte la carte dorée</h2>
+      <p>Passe ton doigt (ou la souris) sur l'or pour révéler la surprise qu'on va vivre après la fin de saison.</p>
+      <div class="scratch-wrapper">
+        <div class="scratch-secret">
+          <div class="dest-title" id="scratch-title"></div>
+          <div class="dest-sub">Après la fin de saison • Juste tous les deux</div>
+        </div>
+        <canvas id="scratchCanvas"></canvas>
+      </div>
+      <button class="btn" id="btn-reveal" style="display:none; margin-top:10px;" onclick="showTicket()">
+        Voir mon billet officiel
+      </button>
+    </section>
+
+    <!-- ÉCRAN 4 : BILLET FINAL -->
+    <section id="screen-ticket" class="screen">
+      <div class="badge">Joyeux Noël</div>
+      <h2>C'est validé !</h2>
+      <div class="ticket">
+        <div class="ticket-header">
+          <span>Billet Cadeau</span>
+          <span>Après fin de saison</span>
+        </div>
+        <div class="ticket-dest" id="ticket-dest"></div>
+        <div class="ticket-meta">
+          <strong>Pour :</strong> Charlotte<br />
+          <strong>Quand :</strong> Après la fin de saison<br />
+          <strong>Programme :</strong> 100% détente, souvenirs et nous deux
+        </div>
+        <div class="ticket-note" id="ticket-note">
+          Joyeux Noël mon amour. Comme c'est toi qui as choisi, je m'occupe de tout organiser pour qu'on passe un week-end incroyable.
+        </div>
+      </div>
+      <button class="btn" style="margin-top:18px;" onclick="restart()">Revoir depuis le début</button>
+    </section>
+  </main>
+
+  <script>
+    // =====================================================
+    // BLOC FACILE À MODIFIER (si tu veux changer un texte)
+    // =====================================================
+    const QUIZ = [
+      {
+        question: "Quelle est notre meilleure façon de profiter d'une vraie journée de repos à deux ?",
+        options: [
+          "Rester sous le plaid avec une bonne série et de quoi grignoter",
+          "Partir à l'aventure sans regarder l'heure",
+          "Faire une longue balade suivie d'un bon restau"
+        ],
+        // Tu peux mettre l'index de la bonne réponse (0 = 1ère, 1 = 2ème, 2 = 3ème)
+        correct: 0,
+        anyAnswer: false,
+        hint: "Presque ! Essaie une autre option 😉"
+      },
+      {
+        question: "Qui a toujours le dernier mot pour choisir le film ou la destination du soir ?",
+        options: [
+          "Charlotte, évidemment",
+          "Toi, mais seulement quand j'accepte",
+          "On négocie pendant 45 minutes avant de s'endormir"
+        ],
+        correct: 0,
+        anyAnswer: false,
+        hint: "Allez, tu le sais très bien… 😉"
+      },
+      {
+        // Question 3 : PAS de bonne réponse, elle choisit son cadeau !
+        question: "Pour ton cadeau après la fin de saison, qu'est-ce qui te ferait le plus rêver ?",
+        options: [
+          "Un week-end à Val d'Isère",
+          "Un week-end au bord de la mer",
+          "Un week-end dans un parc d'attractions",
+          "Un week-end dans une ville d'Europe (ou proche Europe)"
+        ],
+        anyAnswer: true
+      }
+    ];
+
+    // =====================================================
+    // LOGIQUE DU SITE
+    // =====================================================
+    let currentQ = 0;
+    let chosenGift = "Un week-end surprise";
+
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    function startQuiz() {
+      currentQ = 0;
+      renderQuestion();
+      showScreen('screen-quiz');
+    }
+
+    function renderQuestion() {
+      const q = QUIZ[currentQ];
+      document.getElementById('quiz-progress').textContent = `Question ${currentQ + 1} / ${QUIZ.length}`;
+      document.getElementById('quiz-question').textContent = q.question;
+      document.getElementById('quiz-feedback').textContent = q.anyAnswer
+        ? "Il n'y a pas de mauvaise réponse : c'est toi qui décides ! ✨"
+        : "";
+
+      const container = document.getElementById('quiz-options');
+      container.innerHTML = '';
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'option-btn';
+        btn.textContent = opt;
+        btn.onclick = () => handleAnswer(btn, idx, opt);
+        container.appendChild(btn);
+      });
+    }
+
+    function handleAnswer(btn, idx, text) {
+      const q = QUIZ[currentQ];
+      const feedback = document.getElementById('quiz-feedback');
+
+      if (q.anyAnswer) {
+        chosenGift = text;
+        btn.classList.add('correct');
+        feedback.textContent = "Excellent choix ! Préparation de ton billet…";
+        setTimeout(() => {
+          prepareScratchCard();
+          showScreen('screen-scratch');
+        }, 700);
+        return;
+      }
+
+      if (idx === q.correct) {
+        btn.classList.add('correct');
+        feedback.textContent = "Parfait ! Question suivante…";
+        setTimeout(() => {
+          currentQ++;
+          renderQuestion();
+        }, 650);
+      } else {
+        btn.classList.add('wrong');
+        feedback.textContent = q.hint || "Essaie encore !";
+        const card = document.querySelector('.container');
+        card.classList.remove('shake');
+        void card.offsetWidth;
+        card.classList.add('shake');
+      }
+    }
+
+    function prepareScratchCard() {
+      document.getElementById('scratch-title').textContent = chosenGift;
+      document.getElementById('ticket-dest').textContent = chosenGift;
+      document.getElementById('btn-reveal').style.display = 'none';
+
+      const canvas = document.getElementById('scratchCanvas');
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+      const ctx = canvas.getContext('2d');
+
+      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, '#c89b2b');
+      grad.addColorStop(0.5, '#f1dc8a');
+      grad.addColorStop(1, '#b6861b');
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      ctx.fillStyle = '#3b2b05';
+      ctx.font = '600 16px Montserrat, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('✨ Gratte ici pour découvrir ✨', canvas.width / 2, canvas.height / 2 + 6);
+
+      let drawing = false;
+      function getPos(e) {
+        const r = canvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: clientX - r.left, y: clientY - r.top };
+      }
+
+      function scratch(e) {
+        if (!drawing) return;
+        e.preventDefault();
+        const p = getPos(e);
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 26, 0, Math.PI * 2);
+        ctx.fill();
+        document.getElementById('btn-reveal').style.display = 'inline-block';
+      }
+
+      canvas.onmousedown = () => { drawing = true; };
+      canvas.onmouseup = () => { drawing = false; };
+      canvas.onmouseleave = () => { drawing = false; };
+      canvas.onmousemove = scratch;
+
+      canvas.ontouchstart = (e) => { drawing = true; scratch(e); };
+      canvas.ontouchend = () => { drawing = false; };
+      canvas.ontouchmove = scratch;
+    }
+
+    function showTicket() {
+      showScreen('screen-ticket');
+    }
+
+    function restart() {
+      showScreen('screen-intro');
+    }
+
+    // Neige douce
+    const snow = document.getElementById('snow');
+    const sctx = snow.getContext('2d');
+    let flakes = [];
+    function resizeSnow() {
+      snow.width = window.innerWidth;
+      snow.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeSnow);
+    resizeSnow();
+
+    for (let i = 0; i < 65; i++) {
+      flakes.push({
+        x: Math.random() * snow.width,
+        y: Math.random() * snow.height,
+        r: Math.random() * 2.5 + 1,
+        s: Math.random() * 0.8 + 0.35
+      });
+    }
+
+    function drawSnow() {
+      sctx.clearRect(0, 0, snow.width, snow.height);
+      sctx.fillStyle = 'rgba(255,255,255,0.75)';
+      sctx.beginPath();
+      flakes.forEach(f
